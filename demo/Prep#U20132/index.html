@@ -1,0 +1,158 @@
+---
+layout: page
+title: Prep–Year 2 Animal Maths | Free Demo
+description: ''
+lang: en
+nav_key: main
+body_class: page-demo-Prepprep-2
+permalink: /demo/Prep#U20132//
+---
+<div class="card">
+<div class="pill" id="pill">🌱 Prep – Year 2 • Animals</div>
+<h1 id="titleH1">Animal Maths Practice (Free Demo)</h1>
+<p class="intro">
+    Type your answer, press <b>Check</b>, then press <b>Next</b>.
+    <span class="note">
+      Keyboard: <b>Enter</b> = Check, then <b>Enter</b> again = Next • <b>Shift+Enter</b> = Previous • <b>Ctrl/Cmd+Enter</b> = Next (skip checking)
+    </span>
+</p>
+<!-- START -->
+<div class="q" id="startMsg">Enter your details, choose Prep/Year 1/Year 2, then press <b>Start</b> 🐾</div>
+<div id="profileBox">
+<div class="row2">
+<div class="field">
+<label>Student name</label>
+<input id="studentName" placeholder="e.g., Anna"/>
+</div>
+<div class="field">
+<label>Year level</label>
+<select id="studentGrade">
+<option value="">Select…</option>
+<option>Prep</option>
+<option>Year 1</option>
+<option>Year 2</option>
+</select>
+<div class="note" id="gradeHint" style="margin-top:8px;">Please choose Prep, Year 1, or Year 2.</div>
+</div>
+</div>
+<div class="note">
+      This short demo helps us understand how your child thinks. No email or phone number is collected.
+    </div>
+</div>
+<div class="btnrow" id="startButtons">
+<button disabled="" id="startBtn" onclick="start()">Start</button>
+<button class="secondary" onclick="goToDemoHome()">Back to Free Demos</button>
+</div>
+<!-- QUIZ -->
+<div class="hide" id="qa">
+<div class="note" id="qCounter" style="margin-top:0; font-weight:900; color:#334155;"></div>
+<div class="q" id="q"></div>
+<input id="ans" inputmode="decimal" placeholder="Type a number"/>
+<div class="note" id="precisionNote" style="margin-top:8px;"></div>
+<div class="note" style="margin-top:10px;">
+<b>Tips:</b> You can press <b>Next</b> to skip and come back with <b>Previous</b>.<br/>
+<b>Finish:</b> You can press <b>Finish</b> any time to see your results.
+    </div>
+<div class="btnrow">
+<button id="checkBtn" onclick="check()">Check</button>
+<button class="secondary" disabled="" id="prevBtn" onclick="prev()">Previous</button>
+<button class="secondary" id="nextBtn" onclick="next()">Next</button>
+<button class="secondary" id="finishBtn" onclick="finishEarly()">Finish</button>
+<button class="secondary" onclick="backToGrade()">Change grade</button>
+<button class="secondary" onclick="goToDemoHome()">Back to Free Demos</button>
+</div>
+</div>
+<div id="fb"></div>
+<div class="hint" id="hint"></div>
+<!-- END / RESULTS -->
+<div class="cta hide" id="end">
+<div id="finalLine"></div>
+<div class="resultBox">
+<div class="resultTitle">Results overview</div>
+<div id="pctText"></div>
+<canvas height="260" id="chart" width="900"></canvas>
+<div class="note">Blue = correct (✔) • Red = incorrect (✘) • Grey outline = unanswered (U)</div>
+</div>
+<div class="resultBox">
+<div class="resultTitle">🧑‍🎓 Student Summary</div>
+<p id="studentOverview" style="margin:0 0 10px;"></p>
+<p style="margin:0;"><b>✅ What you did well:</b></p>
+<ul id="studentWellList"></ul>
+<p style="margin:10px 0 0;"><b>🎯 What to practise next:</b></p>
+<ul id="studentNextList"></ul>
+</div>
+<div class="resultBox">
+<div class="resultTitle">👨‍👩‍👧 Parent Summary</div>
+<p id="parentOverview"></p>
+<p><b>Unanswered questions:</b> <span id="unansweredLine"></span></p>
+<p><b>What your child did well:</b></p>
+<ul id="strengthList"></ul>
+<p><b>What to practise next:</b></p>
+<ul id="nextList"></ul>
+<p class="note">
+        This demo is <b>not a test</b>. It helps us plan calm, confidence-building lessons.
+      </p>
+</div>
+<div class="toggleRow">
+<input checked="" id="includeReport" type="checkbox"/>
+<label for="includeReport">Include a printable report (PDF)</label>
+</div>
+<div class="btnrow">
+<button onclick="printOrSkip()">🖨️ Print / Save PDF</button>
+<button class="secondary" onclick="restart()">Try again</button>
+<button class="secondary" onclick="backToGrade()">Change grade</button>
+<button class="secondary" onclick="goToDemoHome()">Back to Free Demos</button>
+</div>
+<div class="note" id="saveStatus"></div>
+<details class="note" style="margin-top:10px;">
+<summary style="cursor:pointer; font-weight:900; color:#334155;">
+        Privacy &amp; what we save (tap to read)
+      </summary>
+<div style="margin-top:8px; color:#64748b; font-weight:650; line-height:1.6;">
+<p style="margin:0 0 8px;">
+          This demo can save results to <b>Magic Math Master’s internal records (Google Sheets)</b> so we can review progress.
+          <b>No email is sent</b> from this page.
+        </p>
+<p style="margin:0 0 6px;"><b>We save:</b></p>
+<ul style="margin:0 0 8px 18px;">
+<li>Student name (as typed here)</li>
+<li>Year level selected</li>
+<li>Total score and percentage</li>
+<li>Per-question result (correct / incorrect / unanswered)</li>
+<li>Which demo/page was used (page URL)</li>
+</ul>
+<p style="margin:0;">
+<b>We do not collect</b> email address or phone number on this demo page.
+        </p>
+</div>
+</details>
+<div class="note">
+      Interested in a personalised learning plan?
+      <a href="https://www.magicmathmaster.com.au/contact.html" rel="noopener" target="_blank">Enquire or register →</a>
+</div>
+</div>
+<!-- PRINT REPORT -->
+<div class="printReport" id="printReport">
+<h2>Maths Practice Report</h2>
+<p class="small">
+<b>Student:</b> <span id="rName"></span><br/>
+<b>Grade:</b> <span id="rGrade"></span><br/>
+<b>Date:</b> <span id="rDate"></span><br/>
+<b>Demo:</b> Prep–Year 2 Animals
+    </p>
+<div class="divider"></div>
+<h3>Summary</h3>
+<p id="rSummary"></p>
+<p class="small"><b>Unanswered:</b> <span id="rUnanswered"></span></p>
+<h3>What your child did well</h3>
+<ul id="rStrengths"></ul>
+<h3>What to practise next</h3>
+<ul id="rNext"></ul>
+<div class="divider"></div>
+<p class="small">
+      This short demo is not a test. It helps us plan calm, confidence-building lessons.<br/>
+      Magic Math Master • Australia • www.magicmathmaster.com.au
+    </p>
+</div>
+<div class="footer">Magic Math Master • Free Demo</div>
+</div>
